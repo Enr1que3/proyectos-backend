@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 @CrossOrigin(origins = "*", methods = {RequestMethod.GET,RequestMethod.POST})
 public class LoginController {
     
-    private UsuarioService uService;
+    private final UsuarioService uService;
     
     @Autowired
     public LoginController(UsuarioService uService){

@@ -17,7 +17,7 @@ import org.springframework.stereotype.Service;
 @Service
 public class DeportistaServiceImpl implements DeportistaService{
     
-    private IDeportista iDeportista;
+    private final IDeportista iDeportista;
     
     @Autowired
     public DeportistaServiceImpl(IDeportista iDeportista){
@@ -42,6 +42,25 @@ public class DeportistaServiceImpl implements DeportistaService{
         
         return listaADevolver;
     }
+    
+    @Override
+    public DeportistaResponse buscarPorNombre(String nombre) {
+        
+        Deportista encontrarPorNombre = iDeportista.findByNombre(nombre);
+        DeportistaResponse respuesta = new DeportistaResponse();
+        
+        if(encontrarPorNombre.getNombre().equalsIgnoreCase(nombre)){
+            respuesta.setId(encontrarPorNombre.getId());
+            respuesta.setNombre(encontrarPorNombre.getNombre());
+            respuesta.setAp(encontrarPorNombre.getAp());
+            respuesta.setAm(encontrarPorNombre.getAm());
+            respuesta.setEspecialidad(encontrarPorNombre.getEspecialidad());
+            return respuesta;
+        }
+
+        return null;
+    }
+    
 
     @Override
     public DeportistaResponse guardar(DeportistaRequest deportistaRequest) {

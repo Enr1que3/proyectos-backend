@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @RestController
 @RequestMapping("/v1")
@@ -34,6 +35,12 @@ public class DeportistaController {
     public ResponseEntity<List<DeportistaResponse>> listarTodos(){
         List<DeportistaResponse> todos = deportistaService.listarTodos();
         return new ResponseEntity<>(todos, HttpStatus.OK);
+    }
+    
+    @GetMapping("/buscar-por-nombre")
+    public ResponseEntity<DeportistaResponse> obtenerPorNombre(@RequestParam String nombre){
+        DeportistaResponse respuesta = deportistaService.buscarPorNombre(nombre);
+        return new ResponseEntity<>(respuesta,HttpStatus.OK);
     }
     
     @PostMapping("/insertar-registros")
